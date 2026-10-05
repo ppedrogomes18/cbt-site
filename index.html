@@ -159,41 +159,6 @@
       </div>
     </section>
 
-    <!-- ===================== GALERIA (dados/galeria.json) ===================== -->
-    <section class="secao secao--carvao" id="galeria" aria-labelledby="galeria-titulo">
-      <div class="divisor" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M0 80V48C150 30 300 24 470 42S760 76 940 56 1240 16 1440 34V80Z"/></svg>
-      </div>
-      <div class="container">
-        <header class="secao__cabeca">
-          <p class="sobretitulo">Galeria</p>
-          <h2 id="galeria-titulo">Dá uma olhada antes de ir</h2>
-          <p class="secao__lead">Fotos e vídeos das trilhas e de quem pedala e trabalha nelas. Toque para ampliar.</p>
-        </header>
-        <ul class="galeria" data-lista="galeria">
-          <li class="carregando">Carregando a galeria…</li>
-        </ul>
-        <p class="galeria__mais">
-          <a href="https://www.instagram.com/cerradobiketrilhas" target="_blank" rel="noopener">Mais fotos e vídeos no Instagram<span class="sr"> (abre em nova aba)</span>
-            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        </p>
-      </div>
-
-      <dialog class="visor" aria-label="Galeria ampliada" data-visor>
-        <div class="visor__palco" data-visor-palco></div>
-        <p class="visor__legenda" data-visor-legenda></p>
-        <button type="button" class="visor__botao visor__fechar" data-visor-fechar aria-label="Fechar">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-        <button type="button" class="visor__botao visor__anterior" data-visor-passo="-1" aria-label="Anterior">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <button type="button" class="visor__botao visor__proximo" data-visor-passo="1" aria-label="Próxima">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </dialog>
-    </section>
-
     <!-- ===================== 3. COMO CHEGAR ===================== -->
     <section class="secao secao--areia" id="como-chegar" aria-labelledby="chegar-titulo">
       <div class="divisor" aria-hidden="true">
@@ -449,6 +414,40 @@
           <span class="sr">(abre em nova aba)</span>
         </a>
       </div>
+    </section>
+    <!-- ===================== GALERIA (dados/galeria.json) ===================== -->
+    <section class="secao secao--carvao" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="divisor" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M0 80V48C150 30 300 24 470 42S760 76 940 56 1240 16 1440 34V80Z"/></svg>
+      </div>
+      <div class="container">
+        <header class="secao__cabeca">
+          <p class="sobretitulo">Galeria</p>
+          <h2 id="galeria-titulo">Dá uma olhada antes de ir</h2>
+          <p class="secao__lead">Fotos e vídeos das trilhas e de quem pedala e trabalha nelas. Toque para ampliar.</p>
+        </header>
+        <ul class="galeria" data-lista="galeria">
+          <li class="carregando">Carregando a galeria…</li>
+        </ul>
+        <p class="galeria__mais">
+          <a href="https://www.instagram.com/cerradobiketrilhas" target="_blank" rel="noopener">Mais fotos e vídeos no Instagram<span class="sr"> (abre em nova aba)</span>
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </p>
+      </div>
+
+      <dialog class="visor" aria-label="Galeria ampliada" data-visor>
+        <div class="visor__palco" data-visor-palco></div>
+        <p class="visor__legenda" data-visor-legenda></p>
+        <button type="button" class="visor__botao visor__fechar" data-visor-fechar aria-label="Fechar">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <button type="button" class="visor__botao visor__anterior" data-visor-passo="-1" aria-label="Anterior">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="visor__botao visor__proximo" data-visor-passo="1" aria-label="Próxima">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </dialog>
     </section>
   </main>
 
