@@ -1,6 +1,6 @@
 # Site do Cerrado Bike Trilhas
 
-Site oficial do CBT: https://ppedrogomes18.github.io/cbt-site/
+Site oficial do CBT: https://cerradobiketrilhas.github.io/
 
 Para atualizar o site, você **não precisa mexer no código**. Tudo que muda com frequência está nos arquivos da pasta `dados/`.
 

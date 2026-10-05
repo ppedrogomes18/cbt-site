@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ppedrogomes18.github.io/cbt-site/sitemap.xml
+Sitemap: https://cerradobiketrilhas.github.io/sitemap.xml
