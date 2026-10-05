@@ -22,13 +22,11 @@ Para atualizar o site, você **não precisa mexer no código**. Tudo que muda co
 ### `dados/trilhas.json`: trilhas e acesso
 - `acesso`: se é gratuito e qualquer condição (ex.: `"Gratuito. Uso livre, respeitando as regras."`).
 - Em cada trilha:
-  - `nome`, `descricao`.
+  - `nome`.
   - `distancia_km`: número **sem aspas** e com ponto, ex. `3.5` (aparece como "3,5 km").
   - `dificuldade`: `"verde"`, `"azul"`, `"vermelho"` ou `"preto"`.
   - `usos`: `["bike"]` ou `["bike", "corrida"]` (corrida e caminhada).
-  - `foto`: caminho da foto, ex. `"img/trilhas/ipe.webp"`. Vazio = mostra um espaço reservado `[FOTO: ...]`.
-  - `foto_fallback`: a mesma foto em JPG, ex. `"img/trilhas/ipe.jpg"` (para celulares antigos).
-  - `foto_alt`: descrição curta da foto para quem usa leitor de tela.
+- No site, as trilhas aparecem numa placa de madeira, da mais fácil para a mais difícil. Dentro de cada cor, vale a ordem do arquivo. No computador, a placa tem duas colunas, que se dividem sozinhas.
 
 ### `dados/doacoes.json`: barra da meta
 ```json

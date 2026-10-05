@@ -330,6 +330,35 @@
     }
   }
 
+  /* ----- Trilhas: placa de madeira com os nomes ----- */
+  var NIVEIS = [
+    { id: "verde", nome: "Iniciante" },
+    { id: "azul", nome: "Intermediária" },
+    { id: "vermelho", nome: "Avançada" },
+    { id: "preto", nome: "Expert" }
+  ];
+  var NIVEL_POR_ID = {};
+  NIVEIS.forEach(function (n) { NIVEL_POR_ID[n.id] = n; });
+
+  // Símbolos de dificuldade (padrão internacional de trilhas). Conteúdo fixo, não vem do JSON.
+  var SIMBOLOS = {
+    verde: '<circle cx="12" cy="12" r="9"/>',
+    azul: '<rect x="3.5" y="3.5" width="17" height="17" rx="1"/>',
+    vermelho: '<path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/>',
+    preto: '<path d="M7 4.5 13 12 7 19.5 1 12zM17 4.5 23 12l-6 7.5L11 12z"/>'
+  };
+
+  function simbolo(nivel, classe) {
+    var span = el("span", classe);
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = '<svg viewBox="0 0 24 24">' + SIMBOLOS[nivel] + "</svg>";
+    return span;
+  }
+
+  function nivelDe(t) {
+    return NIVEL_POR_ID[t.dificuldade] ? t.dificuldade : "verde";
+  }
+
   function renderTrilhas(dados) {
     var lista = document.querySelector('[data-lista="trilhas"]');
     if (!lista) return;
@@ -339,52 +368,58 @@
       lista.appendChild(el("li", "vazio", "Lista de trilhas em atualização. Pergunte no Instagram."));
       return;
     }
+    // no computador a placa tem duas colunas: metade das trilhas em cada uma
+    lista.style.setProperty("--linhas", String(Math.ceil(trilhas.length / 2)));
 
-    var NOMES = { verde: "Iniciante", azul: "Intermediária", vermelho: "Avançada", preto: "Expert" };
+    // Da mais fácil para a mais difícil, mantendo a ordem do arquivo dentro de cada cor.
+    var ordem = { verde: 0, azul: 1, vermelho: 2, preto: 3 };
+    trilhas.map(function (t, i) { return { t: t, i: i }; })
+      .sort(function (a, b) { return (ordem[nivelDe(a.t)] - ordem[nivelDe(b.t)]) || (a.i - b.i); })
+      .forEach(function (x) {
+        var t = x.t;
+        var nivel = nivelDe(t);
+        var li = el("li", "tabua tabua--" + nivel);
+        li.appendChild(simbolo(nivel, "tabua__simbolo"));
 
-    trilhas.forEach(function (t) {
-      var nivel = NOMES[t.dificuldade] ? t.dificuldade : "verde";
-      var li = el("li", "trilha trilha--" + nivel);
-      li.appendChild(foto(t, "trilha__foto", ehPlaceholder(t.nome) ? "trecho da trilha" : "trilha " + t.nome));
+        var texto = el("span", "tabua__texto");
+        texto.appendChild(el("span", "tabua__nome", t.nome));
+        texto.appendChild(el("span", "sr", ", " + NIVEL_POR_ID[nivel].nome));
+        if (!vazio(t.distancia_km)) {
+          texto.appendChild(el("span", "tabua__km", typeof t.distancia_km === "number"
+            ? t.distancia_km.toLocaleString("pt-BR") + " km" : t.distancia_km));
+        }
+        li.appendChild(texto);
 
-      var corpo = el("div", "trilha__corpo");
-      corpo.appendChild(el("h3", "", t.nome));
-
-      var dados_ = el("p", "trilha__dados");
-      var selo = el("span", "selo selo--" + nivel);
-      var forma = el("span", "selo__forma");
-      forma.setAttribute("aria-hidden", "true");
-      selo.appendChild(forma);
-      selo.appendChild(document.createTextNode(NOMES[nivel]));
-      dados_.appendChild(selo);
-
-      if (!vazio(t.distancia_km)) {
-        var km = el("span", "trilha__km");
-        km.appendChild(svgIcone(ICONES.trilha));
-        km.appendChild(el("span", "", typeof t.distancia_km === "number"
-          ? t.distancia_km.toLocaleString("pt-BR") + " km"
-          : t.distancia_km));
-        dados_.appendChild(km);
-      }
-      corpo.appendChild(dados_);
-
-      var usos = (Array.isArray(t.usos) ? t.usos : []).filter(function (u) { return USOS[u]; });
-      if (usos.length) {
-        var listaUsos = el("ul", "trilha__usos");
-        listaUsos.setAttribute("aria-label", "Liberada para");
-        usos.forEach(function (u) {
-          var item = el("li");
-          item.appendChild(svgIcone(ICONES[u]));
-          item.appendChild(document.createTextNode(USOS[u]));
-          listaUsos.appendChild(item);
+        var usos = el("span", "tabua__usos");
+        (Array.isArray(t.usos) ? t.usos : []).forEach(function (u) {
+          if (!USOS[u]) return;
+          var uso = el("span", "tabua__uso");
+          uso.title = USOS[u];
+          uso.appendChild(svgIcone(ICONES[u]));
+          uso.appendChild(el("span", "sr", ", " + USOS[u]));
+          usos.appendChild(uso);
         });
-        corpo.appendChild(listaUsos);
-      }
+        li.appendChild(usos);
+        lista.appendChild(li);
+      });
 
-      if (!vazio(t.descricao)) corpo.appendChild(el("p", "trilha__desc", t.descricao));
-      li.appendChild(corpo);
-      lista.appendChild(li);
-    });
+    // Legenda no rodapé da placa
+    var legenda = document.querySelector("[data-legenda]");
+    if (legenda) {
+      legenda.textContent = "";
+      NIVEIS.forEach(function (n) {
+        var item = el("span", "legenda__item");
+        item.appendChild(simbolo(n.id, "legenda__simbolo tabua--" + n.id));
+        item.appendChild(document.createTextNode(n.nome));
+        legenda.appendChild(item);
+      });
+      [["bike", "Bike"], ["corrida", "Corrida e caminhada"]].forEach(function (u) {
+        var item = el("span", "legenda__item");
+        item.appendChild(svgIcone(ICONES[u[0]]));
+        item.appendChild(document.createTextNode(u[1]));
+        legenda.appendChild(item);
+      });
+    }
   }
 
   /* ----- Galeria de fotos e vídeos ----- */

@@ -9,10 +9,7 @@
         "corrida"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Conexão",
@@ -21,10 +18,7 @@
         "bike"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Pôr do Sol",
@@ -34,10 +28,7 @@
         "corrida"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Caminho do Ronaldão",
@@ -47,10 +38,7 @@
         "corrida"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Corguinho Velho",
@@ -59,10 +47,7 @@
         "bike"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Cipó",
@@ -72,10 +57,7 @@
         "corrida"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Escravos",
@@ -85,10 +67,7 @@
         "corrida"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Lixão 1",
@@ -97,10 +76,7 @@
         "bike"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Corguinho Novo",
@@ -109,10 +85,7 @@
         "bike"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Lixão 2",
@@ -121,10 +94,7 @@
         "bike"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Gaza",
@@ -133,10 +103,7 @@
         "bike"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     },
     {
       "nome": "Marimbondos",
@@ -145,10 +112,7 @@
         "bike"
       ],
       "distancia_km": "",
-      "descricao": "",
-      "foto": "",
-      "foto_fallback": "",
-      "foto_alt": ""
+      "descricao": ""
     }
   ]
 }
