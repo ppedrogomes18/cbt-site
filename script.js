@@ -271,17 +271,13 @@
 
   function aplicarWhatsApp(site) {
     var link = site && site.whatsapp;
+    if (!whatsappValido(link)) return; // sem número: os botões já vêm prontos para o Instagram no HTML
     document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
-      if (whatsappValido(link)) {
-        a.href = linkWhatsApp(link, a.getAttribute("data-whatsapp")) || link;
-      } else {
-        // Sem número cadastrado: o botão leva ao Instagram, com texto e ícone do Instagram.
-        a.href = INSTAGRAM;
-        var rotulo = a.querySelector("[data-whatsapp-rotulo]");
-        if (rotulo) rotulo.textContent = "Fale com a gente no Instagram";
-        var icone = a.querySelector("svg.icone");
-        if (icone) icone.replaceWith(svgIcone(ICONES.instagram));
-      }
+      a.href = linkWhatsApp(link, a.getAttribute("data-whatsapp")) || link;
+      var rotulo = a.querySelector("[data-whatsapp-rotulo]");
+      if (rotulo && rotulo.dataset.rotuloWhatsapp) rotulo.textContent = rotulo.dataset.rotuloWhatsapp;
+      var icone = a.querySelector("svg.icone");
+      if (icone) icone.replaceWith(svgIcone(ICONES.whatsapp));
     });
   }
 
