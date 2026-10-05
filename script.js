@@ -330,7 +330,7 @@
     }
   }
 
-  /* ----- Trilhas: placa de madeira com os nomes ----- */
+  /* ----- Trilhas: um caminho de terra que desce a página ----- */
   var NIVEIS = [
     { id: "verde", nome: "Iniciante" },
     { id: "azul", nome: "Intermediária" },
@@ -359,67 +359,202 @@
     return NIVEL_POR_ID[t.dificuldade] ? t.dificuldade : "verde";
   }
 
+  // No computador, a curva abre mais conforme a trilha fica mais difícil.
+  var CURVA = { verde: 70, azul: 100, vermelho: 125, preto: 150 };
+
   function renderTrilhas(dados) {
     var lista = document.querySelector('[data-lista="trilhas"]');
-    if (!lista) return;
+    var percurso = document.querySelector("[data-percurso]");
+    if (!lista || !percurso) return;
     var trilhas = (dados && dados.trilhas) || [];
     lista.textContent = "";
     if (!trilhas.length) {
       lista.appendChild(el("li", "vazio", "Lista de trilhas em atualização. Pergunte no Instagram."));
       return;
     }
-    // no computador a placa tem duas colunas: metade das trilhas em cada uma
-    lista.style.setProperty("--linhas", String(Math.ceil(trilhas.length / 2)));
 
     // Da mais fácil para a mais difícil, mantendo a ordem do arquivo dentro de cada cor.
     var ordem = { verde: 0, azul: 1, vermelho: 2, preto: 3 };
     trilhas.map(function (t, i) { return { t: t, i: i }; })
       .sort(function (a, b) { return (ordem[nivelDe(a.t)] - ordem[nivelDe(b.t)]) || (a.i - b.i); })
-      .forEach(function (x) {
+      .forEach(function (x, i) {
         var t = x.t;
         var nivel = nivelDe(t);
-        var li = el("li", "tabua tabua--" + nivel);
-        li.appendChild(simbolo(nivel, "tabua__simbolo"));
+        var li = el("li", "parada parada--" + nivel + (i % 2 ? " parada--dir" : " parada--esq"));
+        // pequena variação para o caminho não ficar certinho demais
+        li.style.setProperty("--amp", (CURVA[nivel] + (((i * 37) % 11) - 5) * 3) + "px");
+        li.appendChild(simbolo(nivel, "parada__marco"));
 
-        var texto = el("span", "tabua__texto");
-        texto.appendChild(el("span", "tabua__nome", t.nome));
-        texto.appendChild(el("span", "sr", ", " + NIVEL_POR_ID[nivel].nome));
+        var texto = el("div", "parada__texto");
+        texto.appendChild(el("h3", "parada__nome", t.nome));
+        var info = el("p", "parada__info");
+        info.appendChild(el("span", "parada__nivel", NIVEL_POR_ID[nivel].nome));
         if (!vazio(t.distancia_km)) {
-          texto.appendChild(el("span", "tabua__km", typeof t.distancia_km === "number"
+          info.appendChild(el("span", "parada__km", typeof t.distancia_km === "number"
             ? t.distancia_km.toLocaleString("pt-BR") + " km" : t.distancia_km));
         }
-        li.appendChild(texto);
-
-        var usos = el("span", "tabua__usos");
         (Array.isArray(t.usos) ? t.usos : []).forEach(function (u) {
           if (!USOS[u]) return;
-          var uso = el("span", "tabua__uso");
+          var uso = el("span", "parada__uso");
           uso.title = USOS[u];
           uso.appendChild(svgIcone(ICONES[u]));
           uso.appendChild(el("span", "sr", ", " + USOS[u]));
-          usos.appendChild(uso);
+          info.appendChild(uso);
         });
-        li.appendChild(usos);
+        texto.appendChild(info);
+        if (!vazio(t.descricao)) texto.appendChild(el("p", "parada__desc", t.descricao));
+        li.appendChild(texto);
         lista.appendChild(li);
       });
 
-    // Legenda no rodapé da placa
     var legenda = document.querySelector("[data-legenda]");
     if (legenda) {
       legenda.textContent = "";
-      NIVEIS.forEach(function (n) {
-        var item = el("span", "legenda__item");
-        item.appendChild(simbolo(n.id, "legenda__simbolo tabua--" + n.id));
-        item.appendChild(document.createTextNode(n.nome));
-        legenda.appendChild(item);
-      });
-      [["bike", "Bike"], ["corrida", "Corrida e caminhada"]].forEach(function (u) {
+      [["bike", "Liberada para bike"], ["corrida", "Também para corrida e caminhada"]].forEach(function (u) {
         var item = el("span", "legenda__item");
         item.appendChild(svgIcone(ICONES[u[0]]));
         item.appendChild(document.createTextNode(u[1]));
         legenda.appendChild(item);
       });
     }
+
+    montarPercurso(percurso, lista);
+  }
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs) {
+    var n = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    return n;
+  }
+
+  // Desenha a trilha de terra ligando os marcos e faz a bike descer conforme a rolagem.
+  function montarPercurso(percurso, lista) {
+    var svg = percurso.querySelector("[data-percurso-svg]");
+    var ciclista = percurso.querySelector("[data-ciclista]");
+    var animar = !reduzMovimento && !!ciclista;
+    var marcos = [], amostras = [], comprimento = 0, rastro = null;
+
+    function desenhar() {
+      var caixa = percurso.getBoundingClientRect();
+      var W = caixa.width, H = caixa.height;
+      marcos = Array.prototype.map.call(lista.querySelectorAll(".parada__marco"), function (m) {
+        var r = m.getBoundingClientRect();
+        return { el: m, x: r.left + r.width / 2 - caixa.left, y: r.top + r.height / 2 - caixa.top };
+      });
+      if (!marcos.length || !W || !H) return;
+
+      // A trilha entra por cima, passa por todos os marcos e sai por baixo.
+      // Cada trecho é uma curva em "S" (tangentes verticais), como uma descida em zigue-zague.
+      var pontos = [{ x: marcos[0].x, y: 0 }].concat(marcos, [{ x: marcos[marcos.length - 1].x, y: H }]);
+      var d = "M" + pontos[0].x.toFixed(1) + " 0";
+      for (var i = 1; i < pontos.length; i++) {
+        var a = pontos[i - 1], b = pontos[i], k = b.y - a.y;
+        d += " C" + [a.x, a.y + k, b.x, b.y - k, b.x, b.y].map(function (v) { return v.toFixed(1); }).join(" ");
+      }
+
+      svg.setAttribute("width", W);
+      svg.setAttribute("height", H);
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.textContent = "";
+
+      // some suavemente nas pontas
+      var borda = Math.min(0.25, 56 / H);
+      var defs = svgEl("defs", {});
+      var grad = svgEl("linearGradient", { id: "percurso-esmaece", x1: 0, y1: 0, x2: 0, y2: H, gradientUnits: "userSpaceOnUse" });
+      [[0, 0], [borda, 1], [1 - borda, 1], [1, 0]].forEach(function (p) {
+        grad.appendChild(svgEl("stop", { offset: p[0], "stop-color": "#fff", "stop-opacity": p[1] }));
+      });
+      var mascara = svgEl("mask", { id: "percurso-mascara", maskUnits: "userSpaceOnUse", x: -60, y: 0, width: W + 120, height: H });
+      mascara.appendChild(svgEl("rect", { x: -60, y: 0, width: W + 120, height: H, fill: "url(#percurso-esmaece)" }));
+      defs.appendChild(grad);
+      defs.appendChild(mascara);
+      svg.appendChild(defs);
+
+      var g = svgEl("g", { mask: "url(#percurso-mascara)" });
+      g.appendChild(svgEl("path", { d: d, class: "percurso__mato" }));
+      var capim = svgEl("g", { class: "percurso__capim" });
+      g.appendChild(capim);
+      var terra = svgEl("path", { d: d, class: "percurso__terra" });
+      g.appendChild(terra);
+      g.appendChild(svgEl("path", { d: d, class: "percurso__sulco" }));
+      g.appendChild(svgEl("path", { d: d, class: "percurso__pedras" }));
+      svg.appendChild(g);
+      comprimento = terra.getTotalLength();
+
+      // tufos de capim nas margens, sem invadir os nomes
+      var textos = Array.prototype.map.call(lista.querySelectorAll(".parada__texto, .parada__marco"), function (t) {
+        var r = t.getBoundingClientRect();
+        return { l: r.left - caixa.left - 8, r: r.right - caixa.left + 8, t: r.top - caixa.top - 8, b: r.bottom - caixa.top + 8 };
+      });
+      var lado = 1;
+      for (var s = 36; s < comprimento - 36; s += 46) {
+        var p = terra.getPointAtLength(s), q = terra.getPointAtLength(s + 1);
+        var dx = q.x - p.x, dy = q.y - p.y, n = Math.sqrt(dx * dx + dy * dy) || 1;
+        var tx = p.x - (dy / n) * 18 * lado, ty = p.y + (dx / n) * 18 * lado;
+        lado = -lado;
+        if (tx < 6 || tx > W - 6) continue;
+        if (textos.some(function (r) { return tx > r.l && tx < r.r && ty > r.t && ty < r.b; })) continue;
+        var alto = 7 + ((s / 46) % 3) * 2;
+        capim.appendChild(svgEl("path", {
+          d: "M" + (tx - 5).toFixed(1) + " " + (ty + 3).toFixed(1) +
+            "l2 -" + alto * 0.7 + "l1.5 " + alto * 0.7 + "l1.5 -" + alto + "l1.5 " + alto + "l1.5 -" + alto * 0.7 + "l2 " + alto * 0.7 + "z"
+        }));
+      }
+
+      if (animar) {
+        rastro = svgEl("path", { d: d, class: "percurso__rastro" });
+        rastro.style.strokeDasharray = comprimento.toFixed(1);
+        g.appendChild(rastro);
+        // tabela de pontos para achar rápido onde a bike está a cada rolagem
+        amostras = [];
+        var N = Math.max(200, Math.round(comprimento / 6));
+        for (var j = 0; j <= N; j++) {
+          var sj = (comprimento * j) / N, pt = terra.getPointAtLength(sj);
+          amostras.push({ s: sj, x: pt.x, y: pt.y });
+        }
+        ciclista.hidden = false;
+      }
+      atualizar();
+    }
+
+    function atualizar() {
+      if (!animar || !amostras.length) return;
+      var caixa = percurso.getBoundingClientRect();
+      var alvo = window.innerHeight * 0.58 - caixa.top;
+      alvo = Math.max(marcos[0].y - 44, Math.min(marcos[marcos.length - 1].y + 12, alvo));
+      // a trilha sempre desce, então dá para buscar pela altura
+      var lo = 0, hi = amostras.length - 1;
+      while (hi - lo > 1) {
+        var meio = (lo + hi) >> 1;
+        if (amostras[meio].y < alvo) lo = meio; else hi = meio;
+      }
+      var A = amostras[lo], B = amostras[hi];
+      var f = B.y > A.y ? (alvo - A.y) / (B.y - A.y) : 0;
+      var x = A.x + (B.x - A.x) * f, y = A.y + (B.y - A.y) * f, s = A.s + (B.s - A.s) * f;
+      ciclista.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      if (Math.abs(B.x - A.x) > 0.4) ciclista.classList.toggle("percurso__ciclista--volta", B.x < A.x);
+      rastro.style.strokeDashoffset = (comprimento - s).toFixed(1);
+      marcos.forEach(function (m) { m.el.classList.toggle("passou", m.y <= y + 2); });
+    }
+
+    // um quadro de animação por vez para cada tarefa (redesenhar ou só mover a bike)
+    function agendador(fn) {
+      var pendente = false;
+      return function () {
+        if (pendente) return;
+        pendente = true;
+        requestAnimationFrame(function () { pendente = false; fn(); });
+      };
+    }
+    var redesenhar = agendador(desenhar), mover = agendador(atualizar);
+
+    if (ciclista) ciclista.hidden = true;
+    desenhar();
+    if ("ResizeObserver" in window) new ResizeObserver(redesenhar).observe(percurso);
+    else window.addEventListener("resize", redesenhar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redesenhar);
+    if (animar) window.addEventListener("scroll", mover, { passive: true });
   }
 
   /* ----- Galeria de fotos e vídeos ----- */

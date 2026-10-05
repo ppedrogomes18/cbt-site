@@ -26,7 +26,7 @@ Para atualizar o site, você **não precisa mexer no código**. Tudo que muda co
   - `distancia_km`: número **sem aspas** e com ponto, ex. `3.5` (aparece como "3,5 km").
   - `dificuldade`: `"verde"`, `"azul"`, `"vermelho"` ou `"preto"`.
   - `usos`: `["bike"]` ou `["bike", "corrida"]` (corrida e caminhada).
-- No site, as trilhas aparecem numa placa de madeira, da mais fácil para a mais difícil. Dentro de cada cor, vale a ordem do arquivo. No computador, a placa tem duas colunas, que se dividem sozinhas.
+- No site, as trilhas aparecem como paradas num caminho de terra desenhado, que desce em zigue-zague da mais fácil para a mais difícil. Dentro de cada cor, vale a ordem do arquivo. O caminho se redesenha sozinho quando trilhas são adicionadas ou removidas.
 
 ### `dados/doacoes.json`: barra da meta
 ```json
