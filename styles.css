@@ -269,6 +269,13 @@ main:focus { outline: none; }
   .js .menu__doar { margin-top: 8px; text-align: center; border-radius: 999px !important; }
 }
 
+/* celulares bem estreitos (320 px): cabe logo, nome e menu na mesma linha */
+@media (max-width: 359px) {
+  .topo__barra { gap: 8px; }
+  .topo__logo { width: 40px; }
+  .topo__nome { font-size: .92rem; }
+}
+
 @media (min-width: 900px) {
   :root { --topo-altura: 76px; }
   .topo__logo { width: 56px; }
@@ -290,7 +297,7 @@ main { display: block; }
 .secao--verde { --bg: var(--sec-verde); --texto: var(--creme); --texto-suave: #E9E1CF; --acento: var(--creme); --borda: rgba(244, 237, 224, .22); }
 .secao--carvao { --ph-borda: var(--ipe); --ph-fundo: rgba(232, 185, 35, .1); --bg: var(--sec-carvao); --texto: var(--creme); --texto-suave: #CFC5B3; --acento: var(--ipe); --borda: rgba(244, 237, 224, .18); --superficie: #2A2620; }
 .secao--terra { --ph-borda: var(--ipe); --ph-fundo: rgba(232, 185, 35, .1); --bg: var(--sec-terra); --texto: var(--creme); --texto-suave: #E9E1CF; --acento: var(--ipe); --borda: rgba(244, 237, 224, .22); }
-.secao--curta { padding-block: 24px var(--espaco-secao); }
+.secao--curta { padding-block: clamp(48px, 7vw, 72px) var(--espaco-secao); }
 
 /* Textura de terra/papel (SVG gerado em CSS, ~0,5 KB) nos fundos claros */
 .secao--creme::before, .secao--areia::before {
@@ -794,6 +801,12 @@ main { display: block; }
 .insta__texto strong { font: 800 clamp(1.4rem, 5vw, 2.4rem)/1.1 var(--fonte-titulo); overflow-wrap: anywhere; }
 .insta__texto > span:last-child { color: #CFC5B3; }
 .insta__seta { display: none; width: 40px; height: 40px; fill: none; stroke: var(--ipe); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* celular estreito: ícone em cima, para o @ caber numa linha só */
+@media (max-width: 479px) {
+  .insta { grid-template-columns: 1fr; }
+  .insta__icone { width: 52px; padding: 10px; border-radius: 16px; }
+  .insta__texto strong { font-size: clamp(1.3rem, 7vw, 1.6rem); overflow-wrap: normal; }
+}
 @media (min-width: 720px) {
   .insta { grid-template-columns: auto 1fr auto; }
   .insta__seta { display: block; }
