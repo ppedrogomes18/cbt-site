@@ -54,6 +54,7 @@
     pin: ["M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z", "M12 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"],
     trilha: ["M4 20c3-1 4-4 8-5s5-4 3-6-6-1-5-4 4-2 6-2"],
     whatsapp: ["M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"],
+    instagram: ["M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3z", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z", "M17.3 6.7h.01"],
     bike: ["M5.5 17.5a3.5 3.5 0 1 0 0-.01z", "M18.5 17.5a3.5 3.5 0 1 0 0-.01z", "M5.5 17.5L9 10h6l3.5 7.5M9 10l3 7.5L15 10M8 7h3M14 7h2l-1 3"],
     corrida: ["M14.5 4.5a1.5 1.5 0 1 0 0 .01z", "M8 21l3-6 3 2v4M7 12l3-4 4 1 2 3h3M11 15l-1-3"]
   };
@@ -274,10 +275,12 @@
       if (whatsappValido(link)) {
         a.href = linkWhatsApp(link, a.getAttribute("data-whatsapp")) || link;
       } else {
-        // Sem número cadastrado: o botão leva ao Instagram e avisa isso no texto.
+        // Sem número cadastrado: o botão leva ao Instagram, com texto e ícone do Instagram.
         a.href = INSTAGRAM;
         var rotulo = a.querySelector("[data-whatsapp-rotulo]");
         if (rotulo) rotulo.textContent = "Fale com a gente no Instagram";
+        var icone = a.querySelector("svg.icone");
+        if (icone) icone.replaceWith(svgIcone(ICONES.instagram));
       }
     });
   }
