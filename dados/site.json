@@ -1,0 +1,19 @@
+{
+  "whatsapp": "[LINK wa.me]",
+  "pix_responsavel": "[NOME E PAPEL DO RESPONSÁVEL]",
+  "voluntarios": {
+    "dias": "[DIAS]",
+    "ponto_encontro": "[PONTO DE ENCONTRO]",
+    "o_que_levar": "[O QUE LEVAR]"
+  },
+  "marcos": [
+    { "ano": "2019", "texto": "Moradores de Luziânia fundam o Cerrado Bike Trilhas." },
+    { "ano": "[ANO]", "texto": "[MARCO: ex. primeira área particular cedida para uso público]" },
+    { "ano": "[ANO]", "texto": "[MARCO: ex. 1º Treino Cronometrado CBT]" },
+    { "ano": "2026", "texto": "2º Treino Cronometrado CBT, no Desafio Corguinhó II." }
+  ],
+  "hero": {
+    "video": "",
+    "poster": ""
+  }
+}

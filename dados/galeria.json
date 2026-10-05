@@ -1,0 +1,43 @@
+{
+  "itens": [
+    {
+      "tipo": "foto",
+      "arquivo": "img/galeria/por-do-sol-entardecer.webp",
+      "arquivo_fallback": "img/galeria/por-do-sol-entardecer.jpg",
+      "miniatura": "img/galeria/por-do-sol-entardecer-mini.webp",
+      "legenda": "Entardecer no mirante do Pôr do Sol",
+      "alt": "Céu alaranjado e lilás no fim de tarde sobre o vale do Cerrado, com o poste da placa do CBT em primeiro plano."
+    },
+    {
+      "tipo": "foto",
+      "arquivo": "img/galeria/bike-entardecer.webp",
+      "arquivo_fallback": "img/galeria/bike-entardecer.jpg",
+      "miniatura": "img/galeria/bike-entardecer-mini.webp",
+      "legenda": "Pausa para ver o sol se pôr",
+      "alt": "Bicicleta de mountain bike parada na terra vermelha do alto da trilha, com o sol se pondo atrás das árvores do Cerrado."
+    },
+    {
+      "tipo": "foto",
+      "arquivo": "img/galeria/por-do-sol.webp",
+      "arquivo_fallback": "img/galeria/por-do-sol.jpg",
+      "miniatura": "img/galeria/por-do-sol-mini.webp",
+      "legenda": "Mirante da trilha Pôr do Sol",
+      "alt": "Vista do alto da trilha Pôr do Sol: vale do Cerrado com morros ao fundo e um poste com a placa \"Esta trilha é mantida pelo CBT\"."
+    },
+    {
+      "tipo": "foto",
+      "arquivo": "img/primeira-intervencao-1000.webp",
+      "arquivo_fallback": "img/primeira-intervencao-1000.jpg",
+      "miniatura": "img/galeria/primeira-intervencao-mini.webp",
+      "legenda": "A primeira intervenção nas trilhas",
+      "alt": "Onze voluntários sorrindo no meio da mata, com terra recém-mexida aos pés; um deles segura um rastelo."
+    },
+    {
+      "tipo": "video",
+      "arquivo": "img/galeria/descida.webp",
+      "miniatura": "img/galeria/descida-capa.webp",
+      "legenda": "Rampa do Gol, na trilha Corguinho Novo",
+      "alt": "Vídeo com a câmera no guidão descendo a Rampa do Gol, trecho de terra no meio da mata fechada na trilha Corguinho Novo."
+    }
+  ]
+}

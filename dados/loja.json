@@ -1,0 +1,28 @@
+{
+  "itens": [
+    {
+      "nome": "[ITEM 1]",
+      "preco": "[PREÇO]",
+      "descricao": "[Tamanhos, cores, detalhes]",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "[ITEM 2]",
+      "preco": "[PREÇO]",
+      "descricao": "[Tamanhos, cores, detalhes]",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "[ITEM 3]",
+      "preco": "[PREÇO]",
+      "descricao": "[Tamanhos, cores, detalhes]",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    }
+  ]
+}

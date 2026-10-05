@@ -1,0 +1,154 @@
+{
+  "acesso": "Gratuito e aberto ao público.",
+  "trilhas": [
+    {
+      "nome": "Aroeirinha",
+      "dificuldade": "verde",
+      "usos": [
+        "bike",
+        "corrida"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Conexão",
+      "dificuldade": "verde",
+      "usos": [
+        "bike"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Pôr do Sol",
+      "dificuldade": "verde",
+      "usos": [
+        "bike",
+        "corrida"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Caminho do Ronaldão",
+      "dificuldade": "azul",
+      "usos": [
+        "bike",
+        "corrida"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Corguinho Velho",
+      "dificuldade": "azul",
+      "usos": [
+        "bike"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Cipó",
+      "dificuldade": "azul",
+      "usos": [
+        "bike",
+        "corrida"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Escravos",
+      "dificuldade": "azul",
+      "usos": [
+        "bike",
+        "corrida"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Lixão 1",
+      "dificuldade": "vermelho",
+      "usos": [
+        "bike"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Corguinho Novo",
+      "dificuldade": "preto",
+      "usos": [
+        "bike"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Lixão 2",
+      "dificuldade": "preto",
+      "usos": [
+        "bike"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Gaza",
+      "dificuldade": "preto",
+      "usos": [
+        "bike"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    },
+    {
+      "nome": "Marimbondos",
+      "dificuldade": "preto",
+      "usos": [
+        "bike"
+      ],
+      "distancia_km": "",
+      "descricao": "",
+      "foto": "",
+      "foto_fallback": "",
+      "foto_alt": ""
+    }
+  ]
+}
