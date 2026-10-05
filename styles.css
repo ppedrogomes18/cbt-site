@@ -647,28 +647,6 @@ main { display: block; }
   .historia { grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
 }
 
-/* ---------- 12. Eventos ---------- */
-.eventos { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.evento {
-  display: grid; grid-template-columns: auto 1fr; gap: 0;
-  background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
-  overflow: hidden;
-}
-.evento__data {
-  display: grid; place-content: center; text-align: center;
-  min-width: 88px; padding: 16px 12px;
-  background: var(--laterita); color: var(--creme);
-  border-right: 3px dashed var(--fundo-alt);
-}
-.evento__dia { font: 900 2.2rem/1 var(--fonte-titulo); }
-.evento__mes { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; }
-.evento__corpo { padding: 18px 20px; display: grid; gap: 6px; }
-.evento__corpo h3 { margin: 0; }
-.evento__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--texto-suave); }
-.evento__meta span { display: inline-flex; align-items: center; gap: .35em; }
-.evento__corpo p { margin: 0; }
-.evento__link { justify-self: start; margin-top: 6px; color: var(--acento); font-weight: 700; }
-
 /* ---------- 13. Voluntários ---------- */
 .voluntarios { display: grid; gap: 36px; }
 .voluntarios h2 { font-size: clamp(2.1rem, 6.5vw, 3.6rem); }

@@ -19,29 +19,6 @@ Para atualizar o site, você **não precisa mexer no código**. Tudo que muda co
 
 ## Os arquivos
 
-### `dados/eventos.json`: eventos
-```json
-{
-  "eventos": [
-    {
-      "titulo": "Intervenção na trilha do Ipê",
-      "data": "2026-11-15",
-      "data_fim": "",
-      "horario": "7h",
-      "local": "Ponto de encontro de sempre",
-      "descricao": "Traga luva e garrafa d'água.",
-      "link": "https://www.instagram.com/p/xxxx",
-      "link_texto": "Ver no Instagram"
-    }
-  ]
-}
-```
-- `data` sempre no formato **ano-mês-dia** (`2026-11-15`).
-- `data_fim` só para eventos de mais de um dia. Senão deixe `""`.
-- **Eventos que já passaram somem sozinhos.** Não precisa apagar.
-- Sem nenhum evento futuro, o site mostra "Próximo evento em breve".
-- Para mais de um evento, separe os blocos `{ ... }` com vírgula.
-
 ### `dados/trilhas.json`: trilhas e acesso
 - `acesso`: se é gratuito e qualquer condição (ex.: `"Gratuito. Uso livre, respeitando as regras."`).
 - Em cada trilha:

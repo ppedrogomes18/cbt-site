@@ -110,17 +110,6 @@
     }, obj);
   }
 
-  // Data "AAAA-MM-DD" lida no fuso local (evita o evento sumir um dia antes).
-  function lerData(texto) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texto || "");
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
-  }
-
-  function hoje() {
-    var d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  }
-
   /* ---------- service worker antigo ---------- */
   // A versão anterior do site deixava páginas antigas em cache. Removemos isso.
   if ("serviceWorker" in navigator) {
@@ -547,74 +536,6 @@
     });
   }
 
-  function renderEventos(dados) {
-    var lista = document.querySelector('[data-lista="eventos"]');
-    var aviso = document.querySelector('[data-vazio="eventos"]');
-    if (!lista) return;
-    var dia0 = hoje();
-
-    var futuros = ((dados && dados.eventos) || [])
-      .map(function (e) {
-        var inicio = lerData(e.data);
-        return { e: e, inicio: inicio, fim: lerData(e.data_fim) || inicio };
-      })
-      .filter(function (x) { return x.inicio && x.fim >= dia0; })
-      .sort(function (a, b) { return a.inicio - b.inicio; });
-
-    lista.textContent = "";
-    if (!futuros.length) {
-      lista.hidden = true;
-      aviso.hidden = false;
-      return;
-    }
-
-    var fmtMes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
-    var fmtLongo = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
-
-    futuros.forEach(function (x) {
-      var e = x.e;
-      var li = el("li", "evento");
-
-      var data = el("div", "evento__data");
-      data.setAttribute("aria-hidden", "true");
-      var dia = String(x.inicio.getDate());
-      if (x.fim.getTime() !== x.inicio.getTime()) dia += "–" + x.fim.getDate();
-      data.appendChild(el("span", "evento__dia", dia));
-      data.appendChild(el("span", "evento__mes", fmtMes.format(x.inicio).replace(".", "")));
-      li.appendChild(data);
-
-      var corpo = el("div", "evento__corpo");
-      corpo.appendChild(el("h3", "", e.titulo));
-
-      var meta = el("p", "evento__meta");
-      var quando = el("span");
-      quando.appendChild(svgIcone(ICONES.relogio));
-      var textoData = fmtLongo.format(x.inicio);
-      if (x.fim.getTime() !== x.inicio.getTime()) textoData += " a " + fmtLongo.format(x.fim);
-      if (!vazio(e.horario)) textoData += ", " + e.horario;
-      quando.appendChild(document.createTextNode(textoData));
-      meta.appendChild(quando);
-      if (!vazio(e.local)) {
-        var onde = el("span");
-        onde.appendChild(svgIcone(ICONES.pin));
-        onde.appendChild(document.createTextNode(e.local));
-        meta.appendChild(onde);
-      }
-      corpo.appendChild(meta);
-
-      if (!vazio(e.descricao)) corpo.appendChild(el("p", "", e.descricao));
-      if (!vazio(e.link) && /^https?:\/\//.test(e.link)) {
-        var a = el("a", "evento__link", e.link_texto || "Mais informações");
-        a.href = e.link;
-        a.target = "_blank";
-        a.rel = "noopener";
-        corpo.appendChild(a);
-      }
-      li.appendChild(corpo);
-      lista.appendChild(li);
-    });
-  }
-
   function renderMeta(dados) {
     var bloco = document.querySelector("[data-meta]");
     if (!bloco || !dados) return;
@@ -749,7 +670,7 @@
   // Aberto com dois cliques (file://), o navegador bloqueia a leitura de /dados.
   if (location.protocol === "file:") {
     var aviso = el("p", "aviso-local",
-      "Você abriu o arquivo direto do computador, e assim o navegador não carrega as trilhas, os eventos e a loja. " +
+      "Você abriu o arquivo direto do computador, e assim o navegador não carrega as trilhas, a galeria e a loja. " +
       "Para ver o site completo, rode \"python3 -m http.server 8000\" na pasta do projeto e abra http://localhost:8000.");
     aviso.setAttribute("role", "alert");
     document.body.insertBefore(aviso, document.body.firstChild);
@@ -759,13 +680,12 @@
   Promise.all([
     carregarJSON("dados/site.json"),
     carregarJSON("dados/trilhas.json"),
-    carregarJSON("dados/eventos.json"),
     carregarJSON("dados/doacoes.json"),
     carregarJSON("dados/loja.json"),
     carregarJSON("dados/transparencia.json"),
     carregarJSON("dados/galeria.json")
   ]).then(function (r) {
-    var site = r[0], trilhas = r[1], eventos = r[2], doacoes = r[3], loja = r[4], transparencia = r[5], galeria = r[6];
+    var site = r[0], trilhas = r[1], doacoes = r[2], loja = r[3], transparencia = r[4], galeria = r[5];
     var tarefas = [
       function () { preencherCampos(Object.assign({}, trilhas || {}, site || {})); },
       function () { aplicarWhatsApp(site); },
@@ -773,7 +693,6 @@
       function () { renderMarcos(site); },
       function () { renderTrilhas(trilhas); },
       function () { renderGaleria(galeria); },
-      function () { renderEventos(eventos); },
       function () { renderMeta(doacoes); },
       function () { renderLoja(loja, site); },
       function () { renderTransparencia(transparencia); }
