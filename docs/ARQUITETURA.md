@@ -11,6 +11,20 @@ Site estático (HTML, CSS e JavaScript puro, sem build) com três funções serv
 
 As páginas de inscrição chamam `/api/...` no próprio domínio. Fora da Vercel (localhost, GitHub Pages) elas usam `https://cbt-site.vercel.app/api/...`, que só aceita as origens da lista de CORS (veja abaixo).
 
+## Estrutura
+
+```
+*.html       páginas (ficam na raiz para não quebrar links)
+css/         folhas de estilo
+js/          scripts do navegador
+img/         imagens, ícones e fotos da galeria
+dados/       conteúdo editável da página principal (JSON)
+api/         funções serverless da Vercel
+docs/        documentação técnica
+config.json  dados do evento, lidos pelas páginas antigas
+sw.js        service worker de desligamento (precisa ficar na raiz)
+```
+
 ## Páginas
 
 Há duas gerações de página, cada uma com seu próprio CSS e JS.
@@ -19,25 +33,25 @@ Há duas gerações de página, cada uma com seu próprio CSS e JS.
 
 | Página | CSS | JS | Dados |
 |---|---|---|---|
-| `index.html` | `styles.css` | `script.js` | `dados/*.json` |
+| `index.html` | `css/styles.css` | `js/script.js` | `dados/*.json` |
 
-`script.js` monta as seções a partir de `dados/site.json`, `trilhas.json`, `doacoes.json`, `loja.json`, `transparencia.json` e `galeria.json`. Uma seção some quando o arquivo correspondente está vazio. O formato de cada arquivo está no [README](../README.md).
+`js/script.js` monta as seções a partir de `dados/site.json`, `trilhas.json`, `doacoes.json`, `loja.json`, `transparencia.json` e `galeria.json`. Uma seção some quando o arquivo correspondente está vazio. O formato de cada arquivo está no [README](../README.md).
 
 **Páginas da versão anterior**
 
-Todas carregam `style.css`, `config.js` (lê `config.json`), `script-security-bootstrap.js` e `script-optimized.js`. Duas delas têm scripts próprios:
+Todas carregam `css/style.css`, `js/config.js` (lê `config.json`), `js/script-security-bootstrap.js` e `js/script-optimized.js`. Duas delas têm scripts próprios:
 
 | Página | Scripts extras |
 |---|---|
-| `inscricao.html` | `script-inscription.js` (formulário e pagamento), `script-inscricao-lista.js` (lista pública de inscritos) |
-| `confirmacao.html` | `script-confirmation.js` (retorno do Mercado Pago) |
+| `inscricao.html` | `js/script-inscription.js` (formulário e pagamento), `js/script-inscricao-lista.js` (lista pública de inscritos) |
+| `confirmacao.html` | `js/script-confirmation.js` (retorno do Mercado Pago) |
 | `sobre.html`, `localizacao.html`, `doacoes.html`, `ajudar.html`, `transparencia.html`, `contato.html` | nenhum |
 
 O `index.html` atual não tem links para essas páginas. `inscricao.html` e `confirmacao.html` continuam fazendo parte do fluxo de pagamento.
 
 ## Service worker
 
-`sw.js` não guarda nada em cache. Uma versão antiga do site usava cache e mostrava conteúdo desatualizado; o arquivo atual apaga todos os caches e se desregistra. Ele precisa continuar em `/sw.js`, porque é esse endereço que o navegador consulta para atualizar um service worker antigo já instalado. `script.js` também remove registros e caches antigos ao carregar a página.
+`sw.js` não guarda nada em cache. Uma versão antiga do site usava cache e mostrava conteúdo desatualizado; o arquivo atual apaga todos os caches e se desregistra. Ele precisa continuar em `/sw.js`, porque é esse endereço que o navegador consulta para atualizar um service worker antigo já instalado. `js/script.js` também remove registros e caches antigos ao carregar a página.
 
 ## Funções (`api/`)
 
