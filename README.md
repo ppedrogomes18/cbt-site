@@ -2,6 +2,8 @@
 
 Site oficial do CBT: https://cerradobiketrilhas.github.io/
 
+Como o site é montado (páginas, funções na Vercel, fluxo da inscrição): [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
 Para atualizar o site, você **não precisa mexer no código**. Tudo que muda com frequência está nos arquivos da pasta `dados/`.
 
 ## Como editar (pelo navegador, sem instalar nada)
