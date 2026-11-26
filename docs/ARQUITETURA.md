@@ -35,7 +35,7 @@ Há duas gerações de página, cada uma com seu próprio CSS e JS.
 |---|---|---|---|
 | `index.html` | `css/styles.css` | `js/script.js` | `dados/*.json` |
 
-`js/script.js` monta as seções a partir de `dados/site.json`, `trilhas.json`, `doacoes.json`, `loja.json`, `transparencia.json` e `galeria.json`. Uma seção some quando o arquivo correspondente está vazio. O formato de cada arquivo está no [README](../README.md).
+`js/script.js` monta as seções a partir de `dados/site.json`, `trilhas.json`, `doacoes.json`, `loja.json`, `transparencia.json` e `galeria.json`. Loja, galeria, prestação de contas e barra de meta somem quando estão vazias. O formato de cada arquivo está em [COMO-EDITAR.md](COMO-EDITAR.md).
 
 **Páginas da versão anterior**
 
