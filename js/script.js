@@ -433,7 +433,7 @@
     var svg = percurso.querySelector("[data-percurso-svg]");
     var ciclista = percurso.querySelector("[data-ciclista]");
     var animar = !reduzMovimento && !!ciclista;
-    var marcos = [], amostras = [], comprimento = 0, rastro = null;
+    var marcos = [], amostras = [], comprimento = 0, rastro = null, ultimaGeometria = "";
 
     function desenhar() {
       var caixa = percurso.getBoundingClientRect();
@@ -443,6 +443,15 @@
         return { el: m, x: r.left + r.width / 2 - caixa.left, y: r.top + r.height / 2 - caixa.top };
       });
       if (!marcos.length || !W || !H) return;
+
+      // Redesenhar é caro (centenas de getPointAtLength). O ResizeObserver e o
+      // fonts.ready disparam logo na carga; se nada mudou de lugar, só move a bike.
+      var geometria = [W, H].concat(Array.prototype.map.call(
+        lista.querySelectorAll(".parada__texto, .parada__marco"),
+        function (t) { var r = t.getBoundingClientRect(); return [r.left - caixa.left, r.top - caixa.top, r.width, r.height].join(","); }
+      )).join(";");
+      if (geometria === ultimaGeometria) { atualizar(); return; }
+      ultimaGeometria = geometria;
 
       // A trilha entra por cima, passa por todos os marcos e sai por baixo.
       // Cada trecho é uma curva em "S" (tangentes verticais), como uma descida em zigue-zague.
