@@ -414,7 +414,8 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../img/hero-bg.jpg') center/cover no-repeat;
+  /* img/hero-bg.jpg nunca existiu no repositório; sem a imagem, o fundo fica vazio como antes, sem o 404. */
+  background: none;
   filter: brightness(0.4);
   z-index: 0;
   animation: heroBackdropPulse 18s ease-in-out infinite alternate;
@@ -1530,7 +1531,7 @@ button {
   }
 
   /* Vídeo desligado no mobile: o SO desenha o “play” por cima e o CSS não remove 100%.
-     Mantém o fundo do ::before (img/hero-bg.jpg) + linhas ::after. */
+     Mantém o ::before + linhas ::after. */
   .section--hero video.hero-video {
     display: none !important;
   }
