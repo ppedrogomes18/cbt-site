@@ -136,6 +136,7 @@ Uma versão antiga do site registrava um service worker que guardava as páginas
 - O vídeo do topo só é carregado se a pessoa não estiver em modo de economia de dados, numa conexão 2G/3G ou com "reduzir movimento" ligado. Nesses casos aparece só a imagem.
 - Os seis arquivos de `dados/` são buscados em paralelo. Se um falhar ou estiver com erro de JSON, o resto da página continua funcionando.
 - As animações respeitam `prefers-reduced-motion`.
+- O caminho das trilhas era redesenhado três vezes na carga (montagem, `ResizeObserver` e `fonts.ready`), e cada vez chamava `getPointAtLength` centenas de vezes. Agora ele só é redesenhado quando a posição de algum elemento muda. No Lighthouse em modo celular, o Total Blocking Time da home caiu de 1.190 ms para 250 ms e a nota de desempenho subiu de 74 para 93.
 
 ## Autor
 
