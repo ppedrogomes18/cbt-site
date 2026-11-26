@@ -1,7 +1,19 @@
-.vercel
-node_modules
+# Dependências e configuração local da Vercel
+node_modules/
+.vercel/
 
-# Segredos (nunca commitar)
+# Segredos (nunca commitar). O .env.example continua versionado.
 .env
 .env.local
 .env.*.local
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
