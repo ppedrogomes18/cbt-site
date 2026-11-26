@@ -1,8 +1,6 @@
-# Site do Cerrado Bike Trilhas
+# Como editar o site do CBT
 
-Site oficial do CBT: https://cerradobiketrilhas.github.io/
-
-Como o site é montado (páginas, funções na Vercel, fluxo da inscrição): [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+Guia para a equipe do Cerrado Bike Trilhas. Site no ar: https://ppedrogomes18.github.io/cbt-site/
 
 Para atualizar o site, você **não precisa mexer no código**. Tudo que muda com frequência está nos arquivos da pasta `dados/`.
 
