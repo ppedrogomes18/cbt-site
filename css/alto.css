@@ -1,0 +1,456 @@
+/* =========================================================
+   Cerrado Bike Trilhas: visual do template "Alto Coffee"
+   (Kedhareswer Naidu, licença MIT). Este arquivo só muda o
+   visual: o conteúdo, a ordem das seções e os ganchos do
+   script.js continuam os mesmos. Carregado depois de styles.css.
+   ========================================================= */
+
+/* ---------- 1. Tokens do template ---------- */
+:root {
+  /* Cores principais: as da logo (preto e branco, aquecidos no site) */
+  --a-ink: #1E1B16;           /* carvão da logo */
+  --a-cream: #F4EDE0;         /* creme da logo */
+  --a-primaria: var(--a-cream);        /* botões, "Doar" */
+  --a-primaria-texto: var(--a-ink);
+  /* Cerrado: faixas e detalhes */
+  --a-accent: #E8B923;        /* amarelo-ipê: destaques pequenos */
+  --a-laterita: #8B3A1E;      /* terra vermelha */
+  --a-ocre: #C98B2B;
+  --a-folha: #3F5A2E;         /* verde das folhas */
+  --a-musgo: #2F4024;         /* verde mais fundo */
+  --a-oliva: #6F7F4F;
+  --a-terra: #4A1E0F;         /* terra vermelha escura */
+  --a-crop: var(--a-folha);
+  --a-brown: #3B2A1C;         /* chão de terra seca */
+  --a-deep: #2A2018;
+  --a-disc: #E8B923;          /* o disco do template, em amarelo-ipê */
+  --a-skyBottom: #F4EDE0;     /* o "branco" das nuvens puxa para o creme */
+  --a-ridge: #6F7F4F;         /* chapadas ao longe: oliva */
+  --a-ridgeNear: #2F4024;     /* chapadas perto: musgo */
+  --a-tan: color-mix(in srgb, var(--a-cream) 62%, var(--a-ocre));
+  --a-salmon: color-mix(in srgb, var(--a-accent) 70%, var(--a-cream));
+  --a-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --a-display: "Jost", "Futura", "Century Gothic", "Avenir Next", sans-serif;
+
+  /* os componentes do site passam a usar o visual do template */
+  --fonte-titulo: var(--a-sans);
+  --fonte-texto: var(--a-sans);
+  --fundo: var(--a-ink);
+  --fundo-alt: rgba(245, 236, 225, .06);
+  --superficie: rgba(245, 236, 225, .06);
+  --texto: var(--a-cream);
+  --texto-suave: color-mix(in srgb, var(--a-cream) 68%, transparent);
+  --acento: var(--a-salmon);
+  --borda: color-mix(in srgb, var(--a-cream) 14%, transparent);
+  --ph-fundo: rgba(245, 236, 225, .04);
+  --ph-borda: var(--a-tan);
+  --raio: 14px;
+  --largura: 1180px;
+  --espaco-secao: clamp(100px, 11vw, 170px);
+}
+
+html { background: var(--a-ink); }
+body {
+  background: var(--a-ink);
+  color: var(--a-cream);
+  font-family: var(--a-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 {
+  font-family: var(--a-sans);
+  font-weight: 800;
+  font-stretch: 90%;
+  letter-spacing: -.035em;
+}
+:focus-visible { outline: 2px solid var(--a-accent); outline-offset: 3px; }
+
+/* ---------- 2. Cabeçalho ---------- */
+.topo {
+  background: color-mix(in srgb, var(--a-ink) 45%, transparent);
+  border-bottom: 0;
+  color: var(--a-cream);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transition: background .5s, box-shadow .3s;
+}
+.topo--solido, .no-js .topo { background: color-mix(in srgb, var(--a-ink) 86%, transparent); }
+.topo--rolou { box-shadow: none; }
+.topo__marca { color: var(--a-cream); }
+.topo__nome { font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+.topo__nome small { color: color-mix(in srgb, var(--a-cream) 60%, transparent); letter-spacing: .2em; }
+.topo__botao { color: var(--a-cream); }
+
+.menu__lista { gap: 4px 26px; align-items: center; }
+.menu__lista a {
+  position: relative;
+  padding: 8px 0; border-radius: 0;
+  color: var(--a-cream);
+  font-size: 13px; font-weight: 600; letter-spacing: .06em;
+  opacity: .72; transition: opacity .2s;
+}
+.menu__lista a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
+  background: var(--a-accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.menu__lista a:hover { background: none; opacity: 1; }
+.menu__lista a:hover::after, .menu__lista a[aria-current="true"]::after { transform: scaleX(1); }
+.menu__lista a[aria-current="true"] { color: var(--a-cream); opacity: 1; }
+/* "Doar" vira a pílula vermelha do template (o "Bag") */
+.menu__lista .menu__doar {
+  display: inline-flex; align-items: center; height: 38px; padding: 0 18px;
+  border: 0; border-radius: 99px;
+  background: var(--a-primaria); color: var(--a-primaria-texto) !important; opacity: 1;
+  font-weight: 700;
+  transition: transform .25s;
+}
+.menu__lista .menu__doar::after { display: none; }
+.menu__lista .menu__doar:hover { background: #fff; transform: translateY(-1px); }
+
+@media (max-width: 899px) {
+  .js .menu {
+    left: auto; right: 12px; top: calc(100% + 4px);
+    min-width: 220px; padding: 8px;
+    border: 0; border-radius: 16px;
+    background: var(--a-ink);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  }
+  .js .menu__lista a { padding: 12px 14px; font-size: 1rem; border-radius: 10px; opacity: .9; }
+  .js .menu__lista a::after { display: none; }
+  .js .menu__lista a:hover { background: rgba(255, 255, 255, .07); }
+  .js .menu__lista .menu__doar { justify-content: center; height: 46px; }
+}
+
+/* ---------- 3. Botões ---------- */
+.botao {
+  min-height: 50px; padding: 0 28px;
+  border: 0; border-radius: 99px;
+  font: 700 14px/1.2 var(--a-sans); letter-spacing: .04em;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), background .3s, box-shadow .3s, color .3s;
+}
+.botao:hover { transform: translateY(-2px); }
+.botao:active { transform: scale(.97); }
+.botao--ipe, .botao--terra { background: var(--a-primaria); color: var(--a-primaria-texto); }
+.botao--ipe:hover, .botao--terra:hover { background: #fff; }
+.botao--contorno, .botao--carvao {
+  background: transparent; color: var(--a-cream);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-cream) 40%, transparent);
+}
+.botao--contorno:hover, .botao--carvao:hover { background: var(--a-primaria); color: var(--a-primaria-texto); box-shadow: none; }
+
+/* ---------- 4. Faixas (seções) ---------- */
+.secao {
+  padding-block: var(--espaco-secao);
+  color: var(--a-cream);
+}
+.divisor { display: none; }
+.secao--creme::before, .secao--areia::before { display: none; }
+#historia { background: var(--a-folha); }
+#como-chegar { background: var(--a-ink); }
+#regras { background: var(--a-terra); }
+#trilhas { background: var(--a-musgo); }
+#voluntarios { background: var(--a-brown); }
+#doar { background: var(--a-folha); }
+/* no verde-folha o texto secundário precisa ser mais claro para passar de 4,5:1 */
+#historia, #doar { --texto-suave: color-mix(in srgb, var(--a-cream) 86%, transparent); }
+#loja { background: var(--a-ink); }
+#transparencia { background: var(--a-brown); }
+#galeria { background: var(--a-musgo); }
+#instagram { background: var(--a-ink); }
+
+.sobretitulo {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 12px/1.3 var(--a-sans); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--a-tan);
+}
+.sobretitulo::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--a-accent);
+}
+.secao h2 {
+  font-size: clamp(40px, 6.4vw, 96px);
+  line-height: .94;
+  letter-spacing: -.045em;
+  color: var(--a-cream);
+  text-wrap: balance;
+}
+.secao__lead, .secao p { color: var(--texto-suave); }
+.secao__lead { font-size: 15px; line-height: 1.7; max-width: 44ch; }
+.secao__cabeca { text-align: center; margin-inline: auto; max-width: 900px; }
+.secao__cabeca .secao__lead { margin-inline: auto; }
+
+/* títulos de cada faixa, como no template */
+#como-chegar h2 { color: var(--a-accent); }
+#regras h2, #loja h2 {
+  font-family: var(--a-display); font-weight: 300; font-stretch: 100%;
+  text-transform: uppercase; letter-spacing: 0;
+  font-size: clamp(54px, 10vw, 170px); color: var(--a-tan);
+}
+#trilhas h2, #galeria h2 { color: var(--a-tan); }
+#voluntarios h2 { color: var(--a-salmon); }
+#voluntarios h2 em { font-style: normal; color: var(--a-cream); }
+
+/* máscara de cada palavra para a entrada letra a letra (js/alto.js):
+   .14em a mais em cima, compensado pela margem, para os acentos não serem cortados */
+.a-palavra { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .02em .06em; margin: -.14em 0 -.06em; }
+.a-letra { display: inline-block; will-change: transform; }
+
+/* ---------- 5. História (faixa verde, ano gigante) ---------- */
+.ano-destaque {
+  position: relative; display: grid; place-items: center;
+  margin: 0 auto clamp(48px, 7vw, 90px); text-align: center;
+}
+.ano-destaque__disco {
+  position: absolute; left: 50%; top: 58%;
+  width: min(34vw, 360px); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--a-disc);
+}
+.ano-destaque__num {
+  position: relative;
+  font: 800 clamp(110px, 22vw, 300px)/.84 var(--a-sans);
+  font-stretch: 96%; letter-spacing: -.05em; color: var(--a-cream);
+}
+#historia h2 { font-size: clamp(36px, 5vw, 68px); }
+.historia__texto p:not(.sobretitulo) { font-size: 16px; line-height: 1.7; color: color-mix(in srgb, #fff 82%, transparent); }
+.historia__texto .sobretitulo + h2 + p::first-letter { color: var(--a-disc); font-family: var(--a-sans); }
+.historia__foto { border-radius: var(--raio); overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .3); background: transparent; }
+.historia__foto figcaption { color: color-mix(in srgb, #fff 70%, transparent); background: rgba(0, 0, 0, .25); }
+.linha-tempo::before { background: rgba(255, 255, 255, .2); }
+.linha-tempo li::before { background: var(--a-disc); box-shadow: none; border-color: var(--a-crop); }
+.linha-tempo li { color: color-mix(in srgb, #fff 85%, transparent); }
+.linha-tempo__ano { font: 700 12px/1.3 var(--a-sans); letter-spacing: .2em; color: var(--a-tan); }
+
+/* ---------- 6. Como chegar (faixa preta, título vermelho) ---------- */
+.lista-icones .icone { color: var(--a-accent); }
+.lista-icones strong { color: var(--a-cream); }
+.chegar__mapa { border-radius: var(--raio); overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.chegar__mapa iframe { filter: saturate(.75) contrast(1.05); }
+
+/* ---------- 7. Regras: cards estampados do template ---------- */
+.grade--regras { gap: clamp(14px, 2vw, 24px); }
+.regra {
+  --c: #E8B923; --ink: #1E1B16;
+  position: relative; overflow: hidden;
+  padding: 20px; border: 0; border-radius: 12px;
+  background: var(--c); color: var(--ink);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .3);
+  isolation: isolate;
+}
+.regra::after { display: none; }
+.regra::before {
+  content: ""; position: absolute; inset: -20%; z-index: -1;
+  background-image: var(--estampa); background-size: var(--estampa-tam, 60px 34px);
+  transform: rotate(-8deg); opacity: 1;
+  transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
+}
+.regra:hover::before { transform: rotate(-6deg) scale(1.12); }
+.regra h3 { color: var(--ink); font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.01em; }
+.regra p { color: var(--ink); font-size: 14px; line-height: 1.5; }
+.regra__icone { color: var(--ink); background: rgba(255, 255, 255, .35); border-radius: 10px; }
+.regra:nth-child(1) { --c: #E8B923; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='28'%3E%3Cpath d='M0 14C10 2 30 2 40 14S70 26 80 14' fill='none' stroke='rgba(255,255,255,.34)' stroke-width='3'/%3E%3C/svg%3E"); --estampa-tam: 80px 28px; }
+.regra:nth-child(2) { --c: #D9C9A8; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34'%3E%3Cpath d='M0 30L30 6L60 30M0 34L30 10L60 34' fill='none' stroke='rgba(255,255,255,.34)' stroke-width='3'/%3E%3C/svg%3E"); --estampa-tam: 60px 34px; }
+.regra:nth-child(3) { --c: #C98B2B; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='52'%3E%3Cpath d='M20 4L36 26L20 48L4 26Z' fill='none' stroke='rgba(255,255,255,.34)' stroke-width='3'/%3E%3C/svg%3E"); --estampa-tam: 40px 52px; }
+.regra:nth-child(4) { --c: #D9895B; --ink: #1E1B16; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M3 3h18v18H3ZM25 25h16v16H25Z' fill='rgba(255,255,255,.22)'/%3E%3C/svg%3E"); --estampa-tam: 44px 44px; }
+.regra:nth-child(5) { --c: #8FA65A; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='26'%3E%3Cpath d='M0 26a22 22 0 0 1 44 0M-22 13a22 22 0 0 1 44 0M22 13a22 22 0 0 1 44 0' fill='none' stroke='rgba(255,255,255,.34)' stroke-width='3'/%3E%3C/svg%3E"); --estampa-tam: 44px 26px; }
+
+/* ---------- 8. Trilhas: o caminho de terra sobre o marrom ---------- */
+.info-acesso__item { border-left-color: var(--a-accent); background: rgba(245, 236, 225, .06); }
+.info-acesso dt { color: var(--a-tan); }
+.percurso { --terra: #8B3A1E; --sulco: #A4502A; --mato: #8FA65A; }
+.parada__nome { color: var(--a-cream); }
+.percurso__legenda { color: var(--texto-suave); }
+.percurso__legenda .icone { color: var(--a-salmon); }
+
+/* ---------- 9. Voluntários (faixa funda, salmão) ---------- */
+.voluntarios__texto p:not(.sobretitulo) { font-size: 16px; line-height: 1.7; }
+.participar {
+  border: 1px solid color-mix(in srgb, var(--a-salmon) 45%, transparent);
+  border-radius: 18px; background: rgba(245, 236, 225, .04);
+  box-shadow: none;
+}
+.participar h3 { color: var(--a-salmon); }
+.participar__lista dt { color: var(--a-tan); }
+.participar__lista dd { color: var(--a-cream); }
+
+/* ---------- 10. Doações: o bloco "edição limitada" ---------- */
+.doar__destaque { color: var(--a-cream) !important; font-size: clamp(18px, 2vw, 24px); line-height: 1.4; font-weight: 700; letter-spacing: -.01em; }
+.meta__texto { color: var(--a-cream); font-size: 13px; letter-spacing: .04em; }
+.meta__texto strong { color: var(--a-tan); }
+.meta__barra { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--a-cream) 14%, transparent); border: 0; }
+.meta__preenchido { background: var(--a-accent); border-radius: 2px; }
+.pix {
+  border: 0; border-radius: 18px;
+  background: var(--a-ink);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .3);
+}
+.pix h3 { color: var(--a-tan); font-size: clamp(24px, 2.6vw, 34px); }
+.pix__qr { background: var(--a-cream); border-radius: 12px; }
+.pix__qr p { color: var(--a-ink); }
+.pix__codigo { background: rgba(245, 236, 225, .06); color: var(--a-cream); border: 1px solid var(--borda); border-radius: 99px; }
+.pix__rotulo { color: var(--a-tan); }
+.pix .botao--carvao.copiado { background: #2F7A4D; color: #fff; box-shadow: none; }
+
+/* ---------- 11. Loja e transparência ---------- */
+.produto {
+  border: 0; border-radius: 14px; overflow: hidden;
+  background: rgba(245, 236, 225, .05);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .28);
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+.produto:hover { transform: translateY(-6px); }
+.produto__corpo h3 { color: var(--a-cream); }
+.produto__preco { color: var(--a-tan) !important; font-family: var(--a-sans); font-weight: 800; }
+.conta { background: rgba(245, 236, 225, .04); border: 0; border-radius: 14px; }
+.conta th, .conta td { border-color: var(--borda); color: var(--a-cream); }
+.conta h3 { color: var(--a-tan); }
+
+/* ---------- 12. Galeria e Instagram ---------- */
+.galeria__gatilho { border-radius: 12px; overflow: hidden; }
+.galeria__gatilho img { transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.galeria__legenda { font-weight: 700; }
+.galeria__mais a { color: var(--a-tan); }
+.insta {
+  border: 1px solid color-mix(in srgb, var(--a-cream) 18%, transparent);
+  border-radius: 20px; background: rgba(245, 236, 225, .03); color: var(--a-cream);
+}
+.insta:hover { border-color: var(--a-accent); background: rgba(245, 236, 225, .05); }
+.insta__icone, .insta__seta { color: var(--a-accent); }
+.insta__icone { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-accent) 60%, transparent); }
+.insta__texto strong { color: var(--a-cream); font-stretch: 90%; }
+
+/* ---------- 13. Rodapé ---------- */
+.rodape { background: var(--a-ink); color: var(--a-cream); border-top: 1px solid color-mix(in srgb, var(--a-cream) 10%, transparent); }
+.rodape__titulo { color: var(--a-accent); font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.015em; }
+.rodape__links a { color: var(--a-cream); }
+.rodape__links a:hover { color: var(--a-accent); }
+.rodape__links .icone { color: var(--a-accent); }
+.rodape__nota { color: color-mix(in srgb, var(--a-cream) 62%, transparent); }
+
+/* placeholders "[...]" do site, no tom do template */
+.ph { border-color: var(--a-tan); background: rgba(245, 236, 225, .05); }
+.foto-ph { color: var(--a-tan); }
+
+/* ---------- 14. Hero: a descida ---------- */
+/* Sem animação (sem JS, ou "reduzir movimento"): mostra direto a trilha. */
+.hero {
+  min-height: 0; display: block; padding: 0;
+  background: var(--a-ink); color: var(--a-cream);
+  overflow: clip;
+}
+.hero__palco { position: relative; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; }
+.hero__ceu, .hero__sol, .hero__chapadas, .hero__nuvem, .hero__veu, .hero__altitude, .hud, .hero__dica { display: none; }
+.hero__trilha { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 100%; }
+.hero__fundo { z-index: 0; }
+.hero__fundo::after { background: linear-gradient(180deg, rgba(14, 13, 13, .55) 0%, rgba(14, 13, 13, .05) 40%, rgba(14, 13, 13, .78) 100%); }
+.hero__titulo {
+  position: absolute; left: 0; right: 0; top: 22%; z-index: 3;
+  margin: 0; text-align: center; color: var(--a-cream);
+  font-weight: 800; font-stretch: 86%;
+  font-size: clamp(52px, 10.4vw, 170px); line-height: .88; letter-spacing: -.04em;
+  text-shadow: 0 6px 40px rgba(24, 34, 44, .28);
+}
+.hero__linha { display: block; overflow: hidden; padding: .14em .04em .08em; margin-top: -.14em; }
+/* no hero a máscara é a linha inteira (como no template); máscara por palavra cortaria a sombra do texto em retângulos */
+.hero__linha .a-palavra { overflow: visible; padding: 0; margin: 0; }
+.hero__conteudo {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  display: grid; gap: 20px; align-items: end;
+  max-width: var(--largura); margin-inline: auto;
+  padding: 0 var(--gutter) clamp(32px, 6vw, 72px);
+}
+.hero__logo { width: clamp(96px, 20vw, 190px); }
+.hero__sobre { color: var(--a-disc); font: 600 12px/1.3 var(--a-sans); letter-spacing: .2em; }
+.hero__frase { color: var(--a-cream); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.55; max-width: 30rem; text-shadow: 0 1px 24px rgba(0, 0, 0, .35); }
+@media (min-width: 900px) {
+  .hero__conteudo { grid-template-columns: auto 1fr; gap: 40px; align-items: end; }
+}
+
+/* Com animação (js/alto.js põe .alto-anima no <html>): a seção fica alta e o palco gruda no topo. */
+.alto-anima .hero { height: calc(100svh * 3.4); background: var(--a-skyBottom); }
+.alto-anima .hero__palco { position: sticky; top: 0; }
+.alto-anima .hero__ceu,
+.alto-anima .hero__sol,
+.alto-anima .hero__chapadas,
+.alto-anima .hero__nuvem,
+.alto-anima .hero__veu,
+.alto-anima .hero__altitude,
+.alto-anima .hud,
+.alto-anima .hero__dica { display: block; }
+.alto-anima .hero__trilha { opacity: 0; }
+.alto-anima .hero__titulo { top: 27%; z-index: 1; }
+
+.hero__ceu { position: absolute; inset: 0; background: linear-gradient(180deg, #1E1B16 0%, #5A2614 34%, #B9772A 66%, #E8B923 100%); }
+.hero__sol {
+  position: absolute; right: 16%; top: 44%;
+  width: min(30vw, 340px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 170, .95) 0 14%, rgba(232, 185, 35, .4) 34%, rgba(232, 185, 35, 0) 68%);
+}
+.hero__chapadas { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; transform-origin: 50% 62%; }
+.chapada--longe { fill: var(--a-ridge); }
+.chapada--perto { fill: var(--a-ridgeNear); }
+
+.hero__nuvem { position: absolute; left: 0; right: 0; pointer-events: none; transition: opacity 1s; }
+.hero__nuvem i { filter: sepia(.3) saturate(1.25) brightness(.97); position: absolute; top: 0; left: 0; bottom: 0; width: 200%; background-repeat: repeat-x; background-size: 50% 100%; animation: a-deriva 120s linear infinite; }
+/* texturas geradas uma vez a partir do gerador de nuvens do template (MIT) */
+.hero__nuvem--fundo i { background-image: url("../img/nuvens-1.webp"); opacity: .9; }
+.hero__nuvem--meio i { background-image: url("../img/nuvens-2.webp"); }
+.hero__nuvem--frente i { background-image: url("../img/nuvens-3.webp"); }
+.hero__nuvem--fundo { bottom: 30%; height: 34%; z-index: 0; }
+.hero__nuvem--meio { bottom: 2%; height: 44%; z-index: 1; }
+.hero__nuvem--meio i { animation-duration: 90s; animation-direction: reverse; }
+.hero__nuvem--frente { bottom: -16%; height: 60%; z-index: 1; transform-origin: 50% 100%; }
+.hero__nuvem--frente i { animation-duration: 70s; }
+@keyframes a-deriva { to { transform: translateX(-50%); } }
+
+.hero__veu { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 52%, #FFFBF3 0 38%, var(--a-skyBottom) 100%); }
+.hero__altitude {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 16px; text-align: center; color: color-mix(in srgb, var(--a-ink) 72%, transparent); opacity: 0; pointer-events: none;
+}
+.alto-anima .hero__altitude { display: flex; }
+.hero__altitude-rotulo { font-size: 12px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; opacity: .6; }
+.hero__altitude-numero { font-weight: 200; font-stretch: 118%; font-size: clamp(76px, 15vw, 236px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
+.hero__altitude-numero small { font-size: .3em; font-weight: 500; letter-spacing: 0; margin-left: .12em; }
+.hero__altitude-frase { font-size: clamp(16px, 1.7vw, 22px); font-weight: 700; color: var(--a-laterita); }
+
+/* A trilha-altímetro: no lugar da régua do template, uma trilha desenhada */
+.hud {
+  position: absolute; right: clamp(16px, 3vw, 44px); top: 50%; z-index: 6;
+  transform: translateY(-50%);
+  color: var(--a-cream); pointer-events: none;
+}
+.alto-anima .hud { display: flex; align-items: center; gap: 14px; }
+.hud__escala { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.hud__trilha { width: 46px; height: min(30vh, 250px); overflow: visible; }
+.hud__base { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-dasharray: 1 6; stroke-linecap: round; opacity: .55; }
+.hud__linha { fill: none; stroke: var(--a-accent); stroke-width: 4; stroke-linecap: round; }
+.hud__bike { fill: var(--a-accent); stroke: var(--a-ink); stroke-width: 2.5; }
+.hud__leitura { display: flex; flex-direction: column; order: -1; text-align: right; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+.hud__leitura b { font-size: 30px; font-weight: 300; font-stretch: 112%; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.hud__leitura small { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; margin-top: 4px; }
+
+.hero__dica {
+  position: absolute; left: 50%; bottom: 24px; z-index: 6; transform: translateX(-50%);
+  color: var(--a-cream); text-shadow: 0 1px 12px rgba(0, 0, 0, .45); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; text-align: center;
+}
+.hero__dica span { display: block; animation: a-entra 1s .9s both; }
+.hero__dica i { display: block; width: 1px; height: 44px; margin: 10px auto 0; background: linear-gradient(currentColor, currentColor) 0 0 / 1px 40% no-repeat; animation: a-dica 1.8s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes a-entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes a-dica { from { background-position: 0 -20px; } to { background-position: 0 60px; } }
+.hero__grao { position: absolute; inset: 0; z-index: 7; pointer-events: none; background-image: url("../img/grao.png"); opacity: .7; }
+
+@media (max-width: 599px) {
+  .hud { top: calc(var(--topo-altura) + 14px); transform: none; right: 12px; }
+  .hud__trilha { height: 120px; width: 34px; }
+  .hud__leitura b { font-size: 22px; }
+  .alto-anima .hero__titulo { top: 34%; }
+}
+
+/* ---------- 15. Movimento reduzido: tudo parado e completo ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__nuvem i, .hero__dica i, .hero__dica span { animation: none; }
+}

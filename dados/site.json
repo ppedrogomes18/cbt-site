@@ -14,6 +14,8 @@
   ],
   "hero": {
     "video": "",
-    "poster": ""
+    "poster": "",
+    "altitude_topo": 1180,
+    "altitude_trilha": 980
   }
 }

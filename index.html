@@ -6,9 +6,8 @@
   <title>Cerrado Bike Trilhas | Trilhas de mountain bike em Luziânia (GO)</title>
   <meta name="description" content="Trilhas de mountain bike em Luziânia (GO), abertas e mantidas por voluntários desde 2019. Veja as trilhas, as regras e como ajudar.">
   <link rel="canonical" href="https://ppedrogomes18.github.io/cbt-site/">
-  <meta name="theme-color" content="#F4EDE0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1E1B16" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1E1B16">
+  <meta name="color-scheme" content="dark">
 
   <!-- Compartilhamento (Open Graph): URLs sempre absolutas -->
   <meta property="og:type" content="website">
@@ -31,9 +30,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700..900&family=Source+Sans+3:wght@400..700&display=swap">
+  <!-- Tipografia do template Alto Coffee (Kedhareswer Naidu, MIT): Archivo de largura variável e Jost -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Jost:wght@200..500&display=swap">
   <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/alto.css?v=1">
   <script src="js/script.js?v=6" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="js/alto.js?v=1" defer></script>
 
   <script type="application/ld+json">
   {
@@ -59,10 +63,8 @@
     <div class="topo__barra">
       <a href="#inicio" class="topo__marca" aria-label="Cerrado Bike Trilhas, Luziânia · GO: voltar ao início">
         <picture>
-          <source srcset="img/logo-cbt-cream-112.webp" type="image/webp" media="(prefers-color-scheme: dark)">
-          <source srcset="img/logo-cbt-cream-112.png" media="(prefers-color-scheme: dark)">
-          <source srcset="img/logo-cbt-ink-112.webp" type="image/webp">
-          <img src="img/logo-cbt-ink-112.png" alt="" width="112" height="114" class="topo__logo">
+          <source srcset="img/logo-cbt-cream-112.webp" type="image/webp">
+          <img src="img/logo-cbt-cream-112.png" alt="" width="112" height="114" class="topo__logo">
         </picture>
         <span class="topo__nome">Cerrado Bike Trilhas <small>Luziânia · GO</small></span>
       </a>
@@ -87,8 +89,32 @@
 
     <!-- ===================== 1. HERO ===================== -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="hero__fundo" data-hero-fundo>
-        <!-- Ilustração usada enquanto não houver foto/vídeo (configure em dados/site.json → hero) -->
+      <!-- Descida em camadas, no formato do template Alto Coffee (Kedhareswer Naidu, MIT):
+           céu e chapadas acima das nuvens -> nuvens -> a trilha.
+           A linha à direita é a "trilha-altímetro": vai sendo desenhada conforme a rolagem.
+           As altitudes vêm de dados/site.json (hero.altitude_topo e hero.altitude_trilha). -->
+      <div class="hero__palco">
+        <div class="hero__ceu" aria-hidden="true"></div>
+        <div class="hero__sol" aria-hidden="true"></div>
+        <svg class="hero__chapadas" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path d="M-60 1000V690C60 676 120 640 190 600L230 590H420L470 606C560 650 640 668 760 676L820 680V1000Z" class="chapada chapada--longe"/>
+          <path d="M760 1000V700C880 690 960 650 1040 612L1080 600H1300L1350 618C1440 652 1520 664 1660 672V1000Z" class="chapada chapada--longe"/>
+          <path d="M-60 1000V770C120 760 240 730 360 700L400 690H640L690 706C820 744 1000 760 1200 748C1380 738 1520 756 1660 764V1000Z" class="chapada chapada--perto"/>
+        </svg>
+        <div class="hero__nuvem hero__nuvem--fundo" aria-hidden="true"><i></i></div>
+
+        <h1 id="hero-titulo" class="hero__titulo" aria-label="Cerrado Bike Trilhas">
+          <span class="hero__linha" aria-hidden="true">Cerrado</span>
+          <span class="hero__linha" aria-hidden="true">Bike Trilhas</span>
+        </h1>
+
+        <div class="hero__nuvem hero__nuvem--meio" aria-hidden="true"><i></i></div>
+        <div class="hero__nuvem hero__nuvem--frente" aria-hidden="true"><i></i></div>
+
+        <!-- A trilha, revelada depois das nuvens -->
+        <div class="hero__trilha">
+          <div class="hero__fundo" data-hero-fundo>
+            <!-- Ilustração usada enquanto não houver foto/vídeo (configure em dados/site.json → hero) -->
         <svg class="hero__ilustracao" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
@@ -111,23 +137,50 @@
           <!-- trilha sinuosa -->
           <path d="M600 900 C640 840 560 812 640 786 S820 760 900 744" fill="none" stroke="#C98B2B" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" opacity=".85"/>
         </svg>
-        <p class="foto-ph foto-ph--hero">[FOTO/VÍDEO: piloto descendo uma trilha do CBT no fim da tarde]</p>
-      </div>
-
-      <div class="hero__conteudo container">
-        <picture>
-          <source srcset="img/logo-cbt-cream-480.webp" type="image/webp">
-          <img src="img/logo-cbt-cream-480.png" alt="Logotipo do CBT: coroa de bicicleta com uma árvore do Cerrado e um ciclista" width="480" height="488" class="hero__logo" fetchpriority="high">
-        </picture>
-        <div class="hero__texto">
-          <p class="hero__sobre">Luziânia · Goiás · desde 2019</p>
-          <h1 id="hero-titulo">Cerrado Bike Trilhas</h1>
-          <p class="hero__frase">Trilhas de mountain bike abertas e cuidadas por voluntários, no meio do Cerrado.</p>
-          <div class="botoes">
-            <a href="#trilhas" class="botao botao--ipe">Conhecer as trilhas</a>
-            <a href="#doar" class="botao botao--contorno">Apoiar o projeto</a>
+          </div>
+          <div class="hero__conteudo">
+            <picture>
+              <source srcset="img/logo-cbt-cream-480.webp" type="image/webp">
+              <img src="img/logo-cbt-cream-480.png" alt="Logotipo do CBT: coroa de bicicleta com uma árvore do Cerrado e um ciclista" width="480" height="488" class="hero__logo" fetchpriority="high">
+            </picture>
+            <div class="hero__texto">
+              <p class="hero__sobre">Luziânia · Goiás · desde 2019</p>
+              <p class="hero__frase">Trilhas de mountain bike abertas e cuidadas por voluntários, no meio do Cerrado.</p>
+              <div class="botoes">
+                <a href="#trilhas" class="botao botao--ipe">Conhecer as trilhas</a>
+                <a href="#doar" class="botao botao--contorno">Apoiar o projeto</a>
+              </div>
+            </div>
           </div>
         </div>
+
+        <div class="hero__veu" aria-hidden="true"></div>
+        <div class="hero__altitude" aria-hidden="true">
+          <p class="hero__altitude-rotulo">Altitude</p>
+          <p class="hero__altitude-numero"><span data-alt-fim>980</span><small>m</small></p>
+          <p class="hero__altitude-frase">Trilhas no meio do Cerrado</p>
+        </div>
+
+        <!-- Trilha-altímetro -->
+        <div class="hud" aria-hidden="true">
+          <div class="hud__escala">
+            <span data-alt-topo>1.180</span>
+            <svg class="hud__trilha" viewBox="0 0 64 280" focusable="false">
+              <path class="hud__base" d="M32 4C50 30 54 52 34 74S8 112 26 140 58 176 40 204 12 244 30 276"/>
+              <path class="hud__linha" d="M32 4C50 30 54 52 34 74S8 112 26 140 58 176 40 204 12 244 30 276"/>
+              <circle class="hud__bike" cx="32" cy="4" r="5"/>
+            </svg>
+            <span data-alt-fim>980</span>
+          </div>
+          <div class="hud__leitura">
+            <span><b data-alt>1.180</b> m</span>
+            <small>Luziânia · GO</small>
+            <small>16,25° S · 47,95° O</small>
+          </div>
+        </div>
+
+        <div class="hero__dica" aria-hidden="true"><span>Role para descer</span><i></i></div>
+        <div class="hero__grao" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -135,6 +188,10 @@
     <section class="secao secao--creme" id="historia" aria-labelledby="historia-titulo">
       <div class="divisor" aria-hidden="true">
         <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="M0 80V40C160 62 320 70 520 50S860 10 1060 26 1340 60 1440 54V80Z"/></svg>
+      </div>
+      <div class="ano-destaque" aria-hidden="true">
+        <span class="ano-destaque__disco"></span>
+        <span class="ano-destaque__num">2019</span>
       </div>
       <div class="container historia">
         <div class="historia__texto">
