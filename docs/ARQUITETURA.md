@@ -33,7 +33,9 @@ Há duas gerações de página, cada uma com seu próprio CSS e JS.
 
 | Página | CSS | JS | Dados |
 |---|---|---|---|
-| `index.html` | `css/styles.css` | `js/script.js` | `dados/*.json` |
+| `index.html` | `css/styles.css` + `css/alto.css` | `js/script.js` + `js/alto.js` (GSAP 3.15 via cdnjs) | `dados/*.json` |
+
+`css/alto.css` aplica o visual do template Alto Coffee (MIT) por cima do `styles.css`, sem mudar o conteúdo. `js/alto.js` cuida do movimento: a descida do topo com a trilha-altímetro, os títulos letra a letra e os cards. Ele só liga com o GSAP carregado e sem "reduzir movimento"; senão a página fica no estado final, parada.
 
 `js/script.js` monta as seções a partir de `dados/site.json`, `trilhas.json`, `doacoes.json`, `loja.json`, `transparencia.json` e `galeria.json`. Loja, galeria, prestação de contas e barra de meta somem quando estão vazias. O formato de cada arquivo está em [COMO-EDITAR.md](COMO-EDITAR.md).
 

@@ -12,9 +12,9 @@ Site do Cerrado Bike Trilhas (CBT), grupo de voluntários que abre e mantém tri
 > **About in English.** Website for Cerrado Bike Trilhas, a volunteer group that builds and maintains mountain bike trails in Luziânia, Brazil. It is plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages, plus three serverless functions on Vercel for paid event registration (Mercado Pago checkout, Firestore, confirmation email via Resend). Page content lives in JSON files, so the team can update the site from GitHub's web editor without touching code.
 
 <p align="center">
-  <img src="docs/prints/computador.png" alt="Topo do site no computador: logo do CBT, título Cerrado Bike Trilhas e botões Conhecer as trilhas e Apoiar o projeto sobre uma paisagem de morros ao pôr do sol" width="70%">
+  <img src="docs/prints/computador.jpg" alt="Topo do site no computador: o título Cerrado Bike Trilhas sobre um pôr do sol do Cerrado, com chapadas verdes, nuvens e, à direita, a trilha que marca a altitude" width="70%">
   &nbsp;
-  <img src="docs/prints/celular.png" alt="O mesmo topo no celular, com menu recolhido e os elementos empilhados" width="22%">
+  <img src="docs/prints/celular.jpg" alt="O mesmo topo no celular, com o menu recolhido" width="22%">
 </p>
 
 ## O problema
@@ -56,7 +56,8 @@ As outras páginas (`sobre.html`, `doacoes.html` etc.) são da versão anterior 
 
 | Escolha | Por quê |
 |---|---|
-| HTML, CSS e JavaScript puro, sem framework e sem build | Quem atualiza o site são voluntários, direto no GitHub. Sem etapa de build, um commit no JSON já é a publicação. A home inteira (HTML, CSS e JS) tem cerca de 29 KB com gzip e nenhuma dependência no navegador. |
+| HTML, CSS e JavaScript puro, sem framework e sem build | Quem atualiza o site são voluntários, direto no GitHub. Sem etapa de build, um commit no JSON já é a publicação. |
+| GSAP + ScrollTrigger (cdnjs) | A descida do topo, os títulos letra a letra e os cards que flutuam. Carregado com SRI; sem ele, ou com "reduzir movimento", a página aparece completa e parada. |
 | GitHub Pages | Hospedagem gratuita para o site estático, publicada a cada push na `main`. |
 | Funções serverless na Vercel (Node.js) | O token do Mercado Pago e a chave da Resend não podem ir para o navegador. Três funções pequenas resolvem isso sem manter servidor. |
 | Mercado Pago Checkout Pro | Aceita Pix e cartão, que é o que o público brasileiro usa, e tira os dados de pagamento do site. |
@@ -141,6 +142,10 @@ Uma versão antiga do site registrava um service worker que guardava as páginas
 ## Autor
 
 **Pedro Augusto Gomes Peres** · [github.com/ppedrogomes18](https://github.com/ppedrogomes18)
+
+## Créditos do visual
+
+O visual da página principal (tipografia, faixas de cor, cards, a descida entre as nuvens e a animação dos títulos) é adaptado do template **Alto Coffee Template**, de Kedhareswer Naidu, sob licença MIT. O gerador de nuvens e o grão em `js/alto.js` vêm desse template. A trilha-altímetro do topo é própria do CBT.
 
 ## Direitos
 

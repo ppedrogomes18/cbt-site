@@ -99,7 +99,8 @@ Para atualizar o site, você **não precisa mexer no código**. Tudo que muda co
 - `pix_responsavel`: quem recebe o Pix e qual o papel no grupo. **Deve bater com o nome que aparece no app do banco ao pagar.**
 - `voluntarios`: `dias`, `ponto_encontro`, `o_que_levar`.
 - `marcos`: linha do tempo da seção "Nossa história" (`ano` e `texto`).
-- `hero`: foto ou vídeo do topo.
+- `hero`: foto ou vídeo do topo e as altitudes da descida.
+  - `altitude_topo` e `altitude_trilha`: números **sem aspas**, em metros. Na abertura, o contador desce de um para o outro enquanto a linha da trilha é desenhada. **Os valores atuais (1180 e 980) são fictícios**: troque pelos reais.
   - `poster`: foto do topo, ex. `"img/hero.webp"` (1600×900, até 250 KB).
   - `video`: ex. `"img/hero.mp4"`. **Até 3 MB**, sem som, 10 a 20 segundos. Para comprimir, use o HandBrake (preset "Web > Gmail Small" e remova o áudio).
   - O vídeo não carrega para quem está com internet lenta, no modo economia de dados ou com "reduzir movimento" ligado. Essas pessoas veem só o `poster`.
